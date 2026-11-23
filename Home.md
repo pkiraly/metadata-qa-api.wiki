@@ -28,3 +28,10 @@ mvn clean deploy -Pdeploy
 * → Build promotion → staging repositories
 * find the repository
 * close it
+
+### after deployment
+* git tag -a vX.X.X -m "Version X.X.X - description"
+* git push --tags
+* git branch -m vX.X.X-SNAPSHOT vX.X.X-SNAPSHOT
+* edit pom.xml and VersionTest.java
+* mvn clean tests
